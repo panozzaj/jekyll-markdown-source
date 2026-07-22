@@ -58,7 +58,7 @@ module JekyllMarkdownSource
 
       # Render Liquid tags in the body
       payload = site.site_payload.merge("page" => post.data)
-      info = { registers: { site: site, page: post } }
+      info = { registers: { site: site, page: post.to_liquid } }
       rendered_body = site.liquid_renderer.file(post.path).parse(body).render!(payload, info)
 
       if include_frontmatter
